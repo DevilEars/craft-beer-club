@@ -1,46 +1,61 @@
-# repo-template
+# craft-beer-club
 
-Private starter for DevilEars TypeScript apps. Use this repository as a
-GitHub template, then rename the package and replace `src/`.
+**The Hoard & Hops Club** is a small, local-first app for craft beer fans. It has a dark
+St Patrick's Day look: shamrock green, hoarded gold, and something greedy counting
+coins in the corner.
+
+v1 has three screens:
+
+1. **Brews** – log or edit a brew or batch: name, style, ABV, brew date and notes.
+2. **Brew detail** – record tastings from roster members, with a 1–5 rating and notes.
+3. **Roster** – the club's members, kept on this device only.
+
+An 18+ notice appears on first launch, and the answer is stored locally.
+
+## Data
+
+Everything stays on the device. There is no backend, sign-in or sync.
+
+- iOS and Android use SQLite through `expo-sqlite` (`src/data/sqliteStore.ts`).
+- Web uses a `localStorage` fallback with the same `ClubStore` interface
+  (`src/data/openStore.web.ts`). Browser SQLite needs cross-origin isolation headers
+  that a plain static host does not send.
+
+## Stack
+
+Expo, React Native, react-native-web and TypeScript. Design tokens and the app's
+copy live in `src/theme.ts`.
 
 ## Requirements
 
-Node 24 (see `.nvmrc`). `engines` allows Node `>=24`. New repos stay on 24
-unless you pick another version.
+Node 24 (see `.nvmrc`).
 
 ## Setup
 
 ```bash
-cp .env.example .env   # if the app needs env
 npm ci
+npm run web         # dev server in the browser
 npm run typecheck
-npm test
+npm test            # vitest + Testing Library, screens rendered via react-native-web
+npm run build       # static web export to dist/
 ```
-
-## Licence
-
-MIT, copyright De Villiers Neethling. Keep this licence on repos created
-from the template unless you choose a different one.
 
 ## CI
 
-Pushes to the default branch and pull requests run:
+Pushes to `main` and pull requests run:
 
-- `audit` — `npm audit --audit-level=high` (devDependencies included)
-- `ci` — typecheck and tests
-- `gitleaks` — secret scan that does not need GitHub Advanced Security
+- `audit` – `npm audit --audit-level=high`, devDependencies included
+- `ci` – typecheck, tests and the web export
+- `gitleaks` – secret scan
 
 High or critical advisories fail the build. Do not use `npm audit fix --force`.
-Upgrade the offending package on its own branch and review breaking changes.
+Upgrade the offending package on its own branch and review the breaking changes.
 
-This repository is private, so **public repos cannot call its reusable
-workflows**. Copy `.github/workflows/ci.yml` and
-`.github/workflows/gitleaks.yml` into those repos. Private DevilEars repos
-may copy the same files, or call `npm-audit.yml` and `node-ci.yml` at tag
-`v1` if Actions access on this repo allows it.
+## Theme note
 
-Existing repos should receive the workflows and missing files in a PR, not
-be recreated from this template.
+The gold-hoarding cellar-dweller mood and all text are original. The app does not use characters,
+titles, quotes or art from any film.
 
-After CI is green, the default branch should require the `audit` and `ci`
-checks and require changes to go through a pull request.
+## Licence
+
+MIT, copyright De Villiers Neethling.
