@@ -38,7 +38,7 @@ export const motif = {
 
 // Eerie copy. Original text only.
 export const copy = {
-  appName: "The Hoard & Hops Club",
+  appName: "Pota Óir",
   tagline: "Every pint is counted. Every coin is watched.",
   brewsTitle: "The Cellar Ledger",
   brewsEmpty: "The cellar is quiet... too quiet. Log your first brew before something else does.",
@@ -48,7 +48,7 @@ export const copy = {
   tastingsEmpty: "No tastings yet. Pour one, if you dare.",
   ageTitle: "Stop, traveller.",
   ageBody:
-    "This club keeps records of alcoholic drinks. You must be 18 or older to enter. Something small and greedy is counting its gold beyond this door. It does not like liars.",
+    "Pota Óir keeps records of alcoholic drinks. You must be 18 or older to enter. Something small and greedy is counting the gold in its pot beyond this door. It does not like liars.",
   ageConfirm: "I am 18 or older",
   ageDecline: "I am under 18",
   ageDeclined: "Then turn back. The gold is not for you, and neither is the ale.",

@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { copy } from "../theme";
+import { copy, motif } from "../theme";
 import { makeStore, renderApp } from "../test-utils";
 
 afterEach(cleanup);
@@ -13,6 +13,8 @@ describe("age notice", () => {
     const store = await makeStore({ ageConfirmed: false });
     renderApp(store);
     expect(await screen.findByText(copy.ageTitle)).toBeTruthy();
+    expect(screen.getByText(`${motif.shamrock} Pota Óir`)).toBeTruthy();
+    expect(screen.getByText(/^Pota Óir keeps records/)).toBeTruthy();
     await act(async () => fireEvent.click(screen.getByRole("button", { name: copy.ageConfirm })));
     expect(await screen.findByText(new RegExp(copy.brewsTitle))).toBeTruthy();
     expect(await store.getAgeConfirmed()).toBe(true);
