@@ -21,6 +21,11 @@ Everything stays on the device. There is no backend, sign-in or sync.
   (`src/data/openStore.web.ts`). Browser SQLite needs cross-origin isolation headers
   that a plain static host does not send.
 
+## Live demo
+
+Proof of concept on GitHub Pages: https://devilears.github.io/craft-beer-club/
+(deployed by `.github/workflows/pages.yml` on every push to `main`). Data stays in your browser.
+
 ## Stack
 
 Expo, React Native, react-native-web and TypeScript. Design tokens and the app's

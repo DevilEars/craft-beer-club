@@ -6,9 +6,21 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#07140c",
-    "android": { "package": "com.devilears.craftbeerclub" },
-    "ios": { "bundleIdentifier": "com.devilears.craftbeerclub" },
-    "web": { "bundler": "metro", "output": "single" },
-    "plugins": ["expo-sqlite"]
+    "android": {
+      "package": "com.devilears.craftbeerclub"
+    },
+    "ios": {
+      "bundleIdentifier": "com.devilears.craftbeerclub"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "baseUrl": "/craft-beer-club"
+    }
   }
 }
