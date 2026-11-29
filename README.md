@@ -1,6 +1,6 @@
-# craft-beer-club
+# Pota Óir
 
-**The Hoard & Hops Club** is a small, local-first app for craft beer fans. It has a dark
+**Pota Óir** (Irish for "pot of gold") is a small, local-first app for craft beer fans. It has a dark
 St Patrick's Day look: shamrock green, hoarded gold, and something greedy counting
 coins in the corner.
 
