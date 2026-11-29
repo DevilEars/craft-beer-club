@@ -1,7 +1,3 @@
-# Self-contained CI: copy this file into other repos.
-# Public repos cannot call reusable workflows from this private template.
-# Private DevilEars repos may instead call npm-audit.yml / node-ci.yml at @v1
-# if Actions access is enabled on this repo.
 name: ci
 on:
   push:
@@ -37,5 +33,4 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      # Add this step when the app has a build script:
-      # - run: npm run build
+      - run: npm run build
